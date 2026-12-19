@@ -1,0 +1,4 @@
+interface:
+  display_name: "列表重排 · FLIP Reorder"
+  short_description: "为排序、换位或网格改排实现 FLIP 位移动画，保持项目身份和键盘顺序。"
+  default_prompt: "用 $vf-flip-sort 给当前列表加 FLIP 排序动画，快速连点也要平滑，DOM 与阅读顺序同步。"

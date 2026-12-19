@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>遮罩展开 · Mask Reveal</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:#1a1b1c;background:#f6f4ed}
+body,h1,h2,p,figure{margin:0}
+button,a,input{font:inherit;color:inherit;touch-action:manipulation}
+button{cursor:pointer;border:0;background:transparent;padding:0}
+a{text-underline-offset:.24em}
+:focus-visible{outline:3px solid #0c83fb;outline-offset:4px}
+small,.mono{font:600 11px/1.5 "Courier New",monospace;letter-spacing:.12em;text-transform:uppercase}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+figure{position:relative;height:100svh;overflow:hidden}
+figure svg{width:100%;height:100%;position:absolute}
+figcaption{position:absolute;bottom:9%;left:6%;color:#fff7e7}
+h2{font:normal clamp(50px,12vw,150px)/1 Georgia;letter-spacing:-.065em}
+.wipe{height:235svh}
+.wipe .stage{position:sticky;top:0;height:100svh}
+.wipe figure+figure{position:absolute;inset:0;clip-path:inset(var(--cut,100%) 0 0)}
+</style>
+</head>
+<body>
+<main><div class="stage">
+<figure><svg viewBox="0 0 600 410" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<rect width="600" height="410" fill="#ffb668"/>
+<circle cx="300" cy="183" r="102" fill="#ffe395"/>
+
+<path fill="#fa8849" d="M0 135 C130 105 200 310 360 196 S510 161 600 112 V410 H0Z"/><path fill="#f3633b" d="M0 169 C130 153 200 330 360 230 S510 206 600 147 V410 H0Z"/><path fill="#da4343" d="M0 203 C130 201 200 350 360 264 S510 251 600 182 V410 H0Z"/><path fill="#ad3145" d="M0 237 C130 249 200 370 360 298 S510 296 600 217 V410 H0Z"/><path fill="#7e2141" d="M0 271 C130 297 200 390 360 332 S510 341 600 252 V410 H0Z"/><path fill="#521b36" d="M0 305 C130 345 200 410 360 366 S510 386 600 287 V410 H0Z"/><path fill="#2c162b" d="M0 339 C130 393 200 430 360 400 S510 431 600 322 V410 H0Z"/>
+</svg><figcaption><small>18:20 &nbsp; / &nbsp; ↓</small><h2>Sunset</h2></figcaption></figure>
+<figure><svg viewBox="0 0 600 410" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<rect width="600" height="410" fill="#171c44"/>
+<circle cx="300" cy="183" r="102" fill="#d2e6ef"/>
+<circle cx="334" cy="151" r="86" fill="#171c44"/>
+<path fill="#6771ce" d="M0 135 C130 105 200 310 360 196 S510 161 600 112 V410 H0Z"/><path fill="#525bb4" d="M0 169 C130 153 200 330 360 230 S510 206 600 147 V410 H0Z"/><path fill="#414b97" d="M0 203 C130 201 200 350 360 264 S510 251 600 182 V410 H0Z"/><path fill="#343e82" d="M0 237 C130 249 200 370 360 298 S510 296 600 217 V410 H0Z"/><path fill="#29306a" d="M0 271 C130 297 200 390 360 332 S510 341 600 252 V410 H0Z"/><path fill="#1a2048" d="M0 305 C130 345 200 410 360 366 S510 386 600 287 V410 H0Z"/><path fill="#111833" d="M0 339 C130 393 200 430 360 400 S510 431 600 322 V410 H0Z"/>
+</svg><figcaption><small>23:40 &nbsp; / &nbsp; ↑</small><h2>Midnight</h2></figcaption></figure>
+</div></main>
+<script>
+const motion = matchMedia('(prefers-reduced-motion: reduce)')
+function trackScroll(render) {
+  let pending = false
+  function schedule() {
+    if (pending) return
+    pending = true
+    requestAnimationFrame(() => {
+      pending = false
+      render()
+    })
+  }
+  window.addEventListener('scroll', schedule, { passive: true })
+  window.addEventListener('resize', schedule)
+  motion.addEventListener('change', schedule)
+  render()
+}
+const wrap = document.querySelector('main')
+const stage = wrap.querySelector('.stage')
+function setup() {
+  wrap.classList.toggle('wipe', !motion.matches && CSS.supports('clip-path','inset(0)'))
+}
+setup()
+motion.addEventListener('change',setup)
+trackScroll(() => {
+  if (!wrap.classList.contains('wipe')) return
+  const rect = wrap.getBoundingClientRect()
+  const travel = Math.max(1,rect.height-stage.offsetHeight)
+  const progress = Math.max(0,Math.min(1,-rect.top/travel))
+  wrap.style.setProperty('--cut', (1-progress)*100+'%')
+})
+</script>
+</body>
+</html>

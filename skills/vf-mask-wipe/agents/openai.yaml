@@ -1,0 +1,4 @@
+interface:
+  display_name: "遮罩展开 · Mask Reveal"
+  short_description: "让下一张画面随滚动从底部向上揭开，适合主视觉切换与产品细节展示。"
+  default_prompt: "用 $vf-mask-wipe 在两幅主视觉之间实现随滚动从下往上的遮罩展开，支持反向滚动和静态降级。"

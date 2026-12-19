@@ -1,0 +1,4 @@
+interface:
+  display_name: "双图对比 · Image Comparison"
+  short_description: "为改版前后、调色或昼夜对比制作可拖动分割线，支持触屏和键盘微调。"
+  default_prompt: "用 $vf-compare-slider 为两张对齐的图片加前后对比滑杆，支持键盘、触屏、百分比读数和无脚本回退。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "路径描边 · SVG Line Drawing"
+  short_description: "把 SVG 签名、路线图或线性标志做成沿实际路径依次绘制的描边动画。"
+  default_prompt: "用 $vf-svg-draw 让当前 SVG 沿真实路径分笔描绘，支持重播，减少动态时保持完整图形。"

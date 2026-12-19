@@ -1,0 +1,4 @@
+interface:
+  display_name: "滚动叙事 · Scrollytelling"
+  short_description: "将多章节内容编排为连续插画路径和随阅读进度逐段出现的滚动叙事。"
+  default_prompt: "用 $vf-scrollytelling 把现有三段故事排成一条连续 SVG 插画路径，随着滚动显示各章并支持回看。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "卡片堆叠 · Stacking Cards"
+  short_description: "用原生滚动将一组封面或案例逐张压入卡片堆，保留前面各张的顶部层次。"
+  default_prompt: "用 $vf-card-stack 将案例封面编排为原生滚动卡片堆叠，短屏、放大或减少动态时回到正常列表。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "共享元素转场 · Shared Element"
+  short_description: "为缩略图与详情页、列表与展开态制作共享元素转场，保留返回路径和焦点。"
+  default_prompt: "用 $vf-shared-element 为列表与详情添加共享封面转场，保留返回位置、键盘焦点和不支持 API 时的直接切换。"

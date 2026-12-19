@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>双图对比 · Image Comparison</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:#1a1b1c;background:#f6f4ed}
+body,h1,h2,p,figure{margin:0}
+button,a,input{font:inherit;color:inherit;touch-action:manipulation}
+button{cursor:pointer;border:0;background:transparent;padding:0}
+a{text-underline-offset:.24em}
+:focus-visible{outline:3px solid #0c83fb;outline-offset:4px}
+small,.mono{font:600 11px/1.5 "Courier New",monospace;letter-spacing:.12em;text-transform:uppercase}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+body{background:#191921;color:#fff;display:grid;place-content:center;min-height:100svh;gap:16px;padding:4vh 0}
+header,footer{display:flex;justify-content:space-between;align-items:center}
+h1{font:italic normal clamp(30px,6vw,70px) Georgia}
+figure{width:min(88vw,113vh);position:relative;overflow:hidden;border-radius:5px}
+svg{width:100%;display:block}
+.ready svg+svg{position:absolute;inset:0;clip-path:inset(0 0 0 var(--split))}
+input{position:absolute;width:100%;height:100%;inset:0;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+figure:focus-within{outline:3px solid #a6d5ff;outline-offset:4px}
+.ready::after,.ready::before{position:absolute;left:var(--split);background:white;pointer-events:none;z-index:1}
+.ready::before{content:'';top:0;bottom:0;width:2px;transform:translateX(-1px)}
+.ready::after{content:'↔';top:50%;transform:translate(-50%,-50%);border-radius:50%;width:44px;height:44px;line-height:42px;text-align:center;color:#191921;font-size:26px}
+output{font:16px monospace}
+</style>
+</head>
+<body>
+<header><h1>Day into night</h1><output for="mix"></output></header>
+<figure aria-label="同一片山谷的夕阳与月色">
+<svg viewBox="0 0 600 410" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<rect width="600" height="410" fill="#ffb668"/>
+<circle cx="300" cy="183" r="102" fill="#ffe395"/>
+
+<path fill="#fa8849" d="M0 135 C130 105 200 310 360 196 S510 161 600 112 V410 H0Z"/><path fill="#f3633b" d="M0 169 C130 153 200 330 360 230 S510 206 600 147 V410 H0Z"/><path fill="#da4343" d="M0 203 C130 201 200 350 360 264 S510 251 600 182 V410 H0Z"/><path fill="#ad3145" d="M0 237 C130 249 200 370 360 298 S510 296 600 217 V410 H0Z"/><path fill="#7e2141" d="M0 271 C130 297 200 390 360 332 S510 341 600 252 V410 H0Z"/><path fill="#521b36" d="M0 305 C130 345 200 410 360 366 S510 386 600 287 V410 H0Z"/><path fill="#2c162b" d="M0 339 C130 393 200 430 360 400 S510 431 600 322 V410 H0Z"/>
+</svg><svg viewBox="0 0 600 410" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<rect width="600" height="410" fill="#171c44"/>
+<circle cx="300" cy="183" r="102" fill="#d2e6ef"/>
+<circle cx="334" cy="151" r="86" fill="#171c44"/>
+<path fill="#6771ce" d="M0 135 C130 105 200 310 360 196 S510 161 600 112 V410 H0Z"/><path fill="#525bb4" d="M0 169 C130 153 200 330 360 230 S510 206 600 147 V410 H0Z"/><path fill="#414b97" d="M0 203 C130 201 200 350 360 264 S510 251 600 182 V410 H0Z"/><path fill="#343e82" d="M0 237 C130 249 200 370 360 298 S510 296 600 217 V410 H0Z"/><path fill="#29306a" d="M0 271 C130 297 200 390 360 332 S510 341 600 252 V410 H0Z"/><path fill="#1a2048" d="M0 305 C130 345 200 410 360 366 S510 386 600 287 V410 H0Z"/><path fill="#111833" d="M0 339 C130 393 200 430 360 400 S510 431 600 322 V410 H0Z"/>
+</svg>
+<input type="range" id="mix" min="0" max="100" value="47" aria-label="日景占比" hidden>
+</figure><footer><small>日景 / Day</small><small>夜景 / Night</small></footer>
+<script>
+const slider = document.querySelector('input')
+const frame = document.querySelector('figure')
+function update() {
+  const left = slider.valueAsNumber
+  frame.style.setProperty('--split',left+'%')
+  slider.setAttribute('aria-valuetext','日景 '+left+'%，夜景 '+(100-left)+'%')
+  document.querySelector('output').value = left+'%'
+}
+if (CSS.supports('clip-path','inset(0)')) {
+  update()
+  frame.classList.add('ready')
+  slider.hidden = false
+  slider.addEventListener('input',update)
+}
+</script>
+</body>
+</html>

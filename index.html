@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vitality · 网页动效手册</title>
+<link rel="stylesheet" href="gallery/style.css">
+<script defer src="gallery/index.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M0 4h8l10 21-4 8zM12 4h8l4 9-4 9zM24 4h11L20 33h-4l4-8 6-13z" fill="#ed4c25"/></svg>Vitality</div>
+  <div class="caption">网页动效手册</div>
+  <a class="github" href="https://github.com/M4rm0ta/Vitality-Frontier-Design" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .6A11.7 11.7 0 008.3 23.4c.6.12.8-.25.8-.56v-2.22c-3.28.71-3.97-1.39-3.97-1.39-.54-1.35-1.31-1.71-1.31-1.71-1.07-.73.08-.72.08-.72 1.18.09 1.81 1.22 1.81 1.22 1.05 1.8 2.77 1.28 3.44.98.11-.77.41-1.29.74-1.59-2.62-.3-5.37-1.31-5.37-5.82 0-1.29.46-2.34 1.21-3.17-.12-.3-.52-1.5.11-3.13 0 0 .99-.32 3.24 1.21a11.1 11.1 0 015.9 0c2.24-1.53 3.23-1.21 3.23-1.21.65 1.63.24 2.83.12 3.13.75.83 1.21 1.88 1.21 3.17 0 4.52-2.76 5.51-5.38 5.81.42.37.8 1.08.8 2.18v3.25c0 .31.21.69.82.57A11.7 11.7 0 0012 .6Z"/></svg> GitHub <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+</header>
+<div class="layout">
+ <aside>
+  <nav aria-label="动效目录">
+    <div class="group">视频原作 <span>09</span></div>
+    <a href="#vf-parallax" data-id="vf-parallax"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8l10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>视差滚动<small>01</small></a>
+    <a href="#vf-sticky-nav" data-id="vf-sticky-nav"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3zM3 9h18M6 6.5h2"/></svg>吸顶导航<small>02</small></a>
+    <a href="#vf-scroll-reveal" data-id="vf-scroll-reveal"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v10h16V10M12 14V3M8 7l4-4 4 4"/></svg>滚动渐显<small>03</small></a>
+    <a href="#vf-hover-menu" data-id="vf-hover-menu"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 11h10M3 17h6M14 13l7 3-3 1-1 4z"/></svg>悬停菜单<small>04</small></a>
+    <a href="#vf-brand-intro" data-id="vf-brand-intro"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2q0 10 10 10-10 0-10 10 0-10-10-10 10 0 10-10Z"/></svg>开场动画<small>05</small></a>
+    <a href="#vf-marquee" data-id="vf-marquee"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h6v8H2M22 8h-3v8h3M11 8h5v8h-5zM8 4h8m-2-2 2 2-2 2"/></svg>跑马灯<small>06</small></a>
+    <a href="#vf-horizontal-scroll" data-id="vf-horizontal-scroll"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6v12M22 6v12M5 12h14M8 9l-3 3 3 3m8-6 3 3-3 3"/></svg>横向滚动<small>07</small></a>
+    <a href="#vf-mask-wipe" data-id="vf-mask-wipe"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3zM3 13h18M7 16h10"/></svg>遮罩展开<small>08</small></a>
+    <a href="#vf-scrollytelling" data-id="vf-scrollytelling"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h10a4 4 0 0 1 0 8H8a4 4 0 0 0 0 8h10M3 4h0m18 16h0"/></svg>滚动叙事<small>09</small></a>
+    <div class="group">精选扩展 <span>06</span></div>
+    <a href="#vf-flip-sort" data-id="vf-flip-sort"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3zM14 14h7v7h-7zM14 5h5v5M10 19H5v-5"/></svg>列表重排<small>10</small></a>
+    <a href="#vf-compare-slider" data-id="vf-compare-slider"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H3v16h7M14 4h7v16h-7M12 2v20M8 10l-2 2 2 2m8-4 2 2-2 2"/></svg>双图对比<small>11</small></a>
+    <a href="#vf-magnetic-button" data-id="vf-magnetic-button"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v9a8 8 0 0 0 16 0V5h-5v9a3 3 0 0 1-6 0V5zM4 9h5m6 0h5"/></svg>磁吸按钮<small>12</small></a>
+    <a href="#vf-svg-draw" data-id="vf-svg-draw"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19C7 5 17 20 21 5M3 4v6m-3-3h6M18 17v5m-2.5-2.5h5"/></svg>路径描边<small>13</small></a>
+    <a href="#vf-card-stack" data-id="vf-card-stack"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18v11H3zM5 7h14M7 4h10"/></svg>卡片堆叠<small>14</small></a>
+    <a href="#vf-shared-element" data-id="vf-shared-element"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h8v8H2zM13 14h9v7h-9zM14 5h6v5M4 15v4h5"/></svg>共享元素转场<small>15</small></a>
+  </nav>
+  <select aria-label="选择动效"><optgroup label="视频原作"><option value="vf-parallax">01　视差滚动</option><option value="vf-sticky-nav">02　吸顶导航</option><option value="vf-scroll-reveal">03　滚动渐显</option><option value="vf-hover-menu">04　悬停菜单</option><option value="vf-brand-intro">05　开场动画</option><option value="vf-marquee">06　跑马灯</option><option value="vf-horizontal-scroll">07　横向滚动</option><option value="vf-mask-wipe">08　遮罩展开</option><option value="vf-scrollytelling">09　滚动叙事</option></optgroup><optgroup label="精选扩展"><option value="vf-flip-sort">10　列表重排</option><option value="vf-compare-slider">11　双图对比</option><option value="vf-magnetic-button">12　磁吸按钮</option><option value="vf-svg-draw">13　路径描边</option><option value="vf-card-stack">14　卡片堆叠</option><option value="vf-shared-element">15　共享元素转场</option></optgroup></select>
+ </aside>
+ <main>
+  <div class="titlebar">
+    <div class="name"><h1></h1><span id="english"></span></div>
+    <div class="arrows"><button id="prev" aria-label="上一个动效"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"/></svg></button><button id="next" aria-label="下一个动效"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6l6 6-6 6"/></svg></button></div>
+  </div>
+  <div class="stage">
+    <iframe title="交互动效预览"></iframe>
+    <div class="tools">
+      <span class="hint"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3 20 13l-7 1-4 7Z"/></svg><span id="action"></span></span>
+      <button id="reset" aria-label="重新载入演示" title="重新载入演示"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg><span>重置</span></button>
+      <a id="open" target="_blank" rel="noopener" aria-label="在新窗口打开演示" title="在新窗口打开演示"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg><span>单独打开</span></a>
+    </div>
+  </div>
+  <p class="reduced">系统已开启减少动态效果，部分示例会直接显示静态内容。</p>
+  <p id="brief"></p>
+  <div class="use">
+    <div class="call"><h2>调用 Skill</h2><a id="doc" target="_blank" rel="noopener"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2"/></svg> 技能说明 <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+    <div class="snippet"><code id="prompt"></code><button id="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16H3V5a2 2 0 0 1 2-2h11v1"/></svg><span>复制</span></button></div>
+    <div class="source"><a id="source" target="_blank" rel="noopener noreferrer"></a><span role="status"></span></div>
+  </div>
+ </main>
+</div>
+</body>
+</html>

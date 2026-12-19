@@ -1,0 +1,4 @@
+interface:
+  display_name: "跑马灯 · Seamless Marquee"
+  short_description: "制作可暂停的无缝横向循环，适合合作品牌标志、短词和非交互展示带。"
+  default_prompt: "用 $vf-marquee 把合作方标志做成无缝循环展示带，支持暂停，减少动态时显示静态列表。"

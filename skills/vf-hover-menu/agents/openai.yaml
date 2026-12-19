@@ -1,0 +1,4 @@
+interface:
+  display_name: "悬停菜单 · Hover Menu"
+  short_description: "为桌面站点制作悬停展开的多栏导航菜单，同时支持触摸、键盘和退出。"
+  default_prompt: "用 $vf-hover-menu 把现有分类导航做成可悬停展开的多栏菜单，触屏可点按，Esc 关闭并恢复焦点。"

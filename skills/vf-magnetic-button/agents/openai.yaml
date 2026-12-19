@@ -1,0 +1,4 @@
+interface:
+  display_name: "磁吸按钮 · Magnetic Button"
+  short_description: "给主行动按钮或图标添加小幅指针吸附和回弹，保持点击区域与焦点稳定。"
+  default_prompt: "用 $vf-magnetic-button 给主行动按钮做轻量磁吸回弹，保留点击区域和业务事件，触屏或减少动态时静止。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "吸顶导航 · Sticky Navigation"
+  short_description: "为长页面或产品详情页添加吸顶章节导航、锚点跳转与当前段落高亮。"
+  default_prompt: "用 $vf-sticky-nav 给产品页加吸顶章节导航，处理移动端换行、锚点遮挡和当前章节高亮。"

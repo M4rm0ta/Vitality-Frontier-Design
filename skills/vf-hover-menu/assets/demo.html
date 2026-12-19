@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>悬停菜单 · Hover Menu</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:#1a1b1c;background:#f6f4ed}
+body,h1,h2,p,figure{margin:0}
+button,a,input{font:inherit;color:inherit;touch-action:manipulation}
+button{cursor:pointer;border:0;background:transparent;padding:0}
+a{text-underline-offset:.24em}
+:focus-visible{outline:3px solid #0c83fb;outline-offset:4px}
+small,.mono{font:600 11px/1.5 "Courier New",monospace;letter-spacing:.12em;text-transform:uppercase}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+body{background:#ebede2}
+nav{height:64px;display:flex;align-items:center;justify-content:space-between;background:#fffef7;position:relative;padding:0 6%;z-index:2}
+nav strong{font:italic bold 29px Georgia}
+details,summary{height:100%}
+summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;padding:0 15px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'＋'}details[open] summary::after{content:'−'}
+.panel{position:absolute;top:100%;left:0;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:20px;background:#fffef7;padding:5%;max-height:calc(100svh - 64px);overflow:auto;box-shadow:0 18px 25px #132d241f;animation:drop .22s ease-out}
+@keyframes drop{from{opacity:0;transform:translateY(-7px)}}
+.panel a{display:block;font-size:clamp(16px,3vw,32px);padding:10px 0;text-decoration:none}
+.panel a:hover{text-decoration:underline}
+main{display:grid;place-items:center;min-height:calc(100svh - 64px);padding:5vh 0;transition:filter .2s}
+nav:has(details[open])+main{filter:blur(5px)}
+h1{font:normal clamp(30px,8vw,93px) Georgia;letter-spacing:-.055em}
+main svg{width:min(62vw,48vh);border-radius:50%}
+article{min-height:72svh;display:grid;place-content:center;text-align:center;gap:2rem;background:#1d3025;color:white}
+article:nth-child(even){background:#f9b5d5;color:#281a2d}
+</style>
+</head>
+<body>
+<nav aria-label="主导航" id="top"><strong>Avril</strong>
+<details><summary>系列</summary>
+<div class="panel">
+  <div><small>色调 / Color</small><a href="#forest">森绿 Forest</a><a href="#petal">花瓣 Petal</a></div>
+  <div><small>工艺 / Craft</small><a href="#print">印刷 Print</a><a href="#paper">用纸 Paper</a></div>
+</div></details></nav>
+<main><small>Spring &nbsp; / &nbsp; Print collection</small><svg aria-hidden="true" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#202a2a"/><g transform="translate(100,100)" fill="none" stroke="#a2e9b7" stroke-width="2"><rect x="-77" y="-77" width="154" height="154" rx="14" transform="rotate(0)"/><rect x="-74" y="-74" width="148" height="148" rx="14" transform="rotate(7)"/><rect x="-71" y="-71" width="142" height="142" rx="14" transform="rotate(14)"/><rect x="-68" y="-68" width="136" height="136" rx="14" transform="rotate(21)"/><rect x="-65" y="-65" width="130" height="130" rx="14" transform="rotate(28)"/><rect x="-62" y="-62" width="124" height="124" rx="14" transform="rotate(35)"/><rect x="-59" y="-59" width="118" height="118" rx="14" transform="rotate(42)"/><rect x="-56" y="-56" width="112" height="112" rx="14" transform="rotate(49)"/><rect x="-53" y="-53" width="106" height="106" rx="14" transform="rotate(56)"/><rect x="-50" y="-50" width="100" height="100" rx="14" transform="rotate(63)"/><rect x="-47" y="-47" width="94" height="94" rx="14" transform="rotate(70)"/><rect x="-44" y="-44" width="88" height="88" rx="14" transform="rotate(77)"/><rect x="-41" y="-41" width="82" height="82" rx="14" transform="rotate(84)"/><rect x="-38" y="-38" width="76" height="76" rx="14" transform="rotate(91)"/><rect x="-35" y="-35" width="70" height="70" rx="14" transform="rotate(98)"/></g><circle cx="100" cy="100" r="12" fill="#e19860"/></svg><h1>Botanical forms</h1></main>
+<article id="forest" tabindex="-1"><h2>森绿 Forest</h2><a href="#top">回到导航 ↑</a></article>
+<article id="petal" tabindex="-1"><h2>花瓣 Petal</h2><a href="#top">回到导航 ↑</a></article>
+<article id="print" tabindex="-1"><h2>印刷 Print</h2><a href="#top">回到导航 ↑</a></article>
+<article id="paper" tabindex="-1"><h2>用纸 Paper</h2><a href="#top">回到导航 ↑</a></article>
+<script>
+const menu = document.querySelector('details')
+const trigger = menu.querySelector('summary')
+let preview = false, timer
+function close() {
+  clearTimeout(timer)
+  menu.open = preview = false
+}
+menu.addEventListener('pointerenter', e => {
+  clearTimeout(timer)
+  if (!menu.open && e.pointerType === 'mouse' && matchMedia('(any-hover:hover)').matches) {
+    menu.open = preview = true
+  }
+})
+trigger.addEventListener('click', e => {
+  if (preview) {
+    e.preventDefault()
+    preview = false
+  }
+})
+menu.addEventListener('pointerleave', () => {
+  timer = setTimeout(() => {
+    if (preview && !menu.matches(':focus-within')) close()
+  },150)
+})
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && menu.open) {
+    close()
+    trigger.focus()
+  }
+})
+document.addEventListener('pointerdown', e => { if (!menu.contains(e.target)) close() })
+document.addEventListener('focusin', e => { if (!menu.contains(e.target)) close() })
+menu.addEventListener('click', e => { if (e.target.closest('a')) close() })
+</script>
+</body>
+</html>

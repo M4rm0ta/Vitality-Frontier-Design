@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>开场动画 · Brand Intro</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:#1a1b1c;background:#f6f4ed}
+body,h1,h2,p,figure{margin:0}
+button,a,input{font:inherit;color:inherit;touch-action:manipulation}
+button{cursor:pointer;border:0;background:transparent;padding:0}
+a{text-underline-offset:.24em}
+:focus-visible{outline:3px solid #0c83fb;outline-offset:4px}
+small,.mono{font:600 11px/1.5 "Courier New",monospace;letter-spacing:.12em;text-transform:uppercase}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+main,#intro{display:grid;place-items:center;text-align:center;min-height:100svh}
+main{background:#ceef6d;padding:7vh 0;gap:15px}
+h1{font:600 clamp(54px,min(16vw,26vh),200px)/.8 Arial;letter-spacing:-.09em;padding-right:.08em}
+h1 em{font:italic normal 1em/.82 Georgia}
+button{border:1px solid;border-radius:40px;padding:12px 23px;font-size:14px}
+#intro{position:fixed;inset:0;background:#191b18;color:#ceef6d}
+#intro[hidden]{display:none}
+#intro svg{width:min(38vw,48svh);animation:bloom .88s cubic-bezier(.16,1,.3,1) both}
+#skip{position:absolute;bottom:7%;right:6%}
+@keyframes bloom{from{transform:scale(.1) rotate(-75deg);opacity:0}}
+</style>
+</head>
+<body>
+<main id="home"><small>Independent studio ®</small><h1>Good<br><em>things.</em></h1><button id="again" hidden>重播开场 ↻</button></main>
+<div id="intro" hidden><svg viewBox="-100 -100 200 200" aria-hidden="true"><ellipse rx="17" ry="51" cy="-43" fill="currentColor" transform="rotate(0)"/><ellipse rx="17" ry="51" cy="-43" fill="currentColor" transform="rotate(45)"/><ellipse rx="17" ry="51" cy="-43" fill="currentColor" transform="rotate(90)"/><ellipse rx="17" ry="51" cy="-43" fill="currentColor" transform="rotate(135)"/><ellipse rx="17" ry="51" cy="-43" fill="currentColor" transform="rotate(180)"/><ellipse rx="17" ry="51" cy="-43" fill="currentColor" transform="rotate(225)"/><ellipse rx="17" ry="51" cy="-43" fill="currentColor" transform="rotate(270)"/><ellipse rx="17" ry="51" cy="-43" fill="currentColor" transform="rotate(315)"/><circle r="18" fill="#191b18"/></svg><button id="skip">跳过 →</button></div>
+<script>
+const motion = matchMedia('(prefers-reduced-motion: reduce)')
+const intro = document.querySelector('#intro')
+const main = document.querySelector('main')
+const again = document.querySelector('#again')
+const skip = document.querySelector('#skip')
+let animation, timer
+function finish() {
+  if (intro.hidden) return
+  const restore = intro.contains(document.activeElement)
+  clearTimeout(timer)
+  intro.hidden = true
+  main.inert = false
+  animation?.cancel()
+  if (restore) again.focus()
+}
+function play() {
+  if (motion.matches || !intro.hidden) return
+  timer = setTimeout(finish,1700)
+  intro.hidden = false
+  if (document.activeElement === again) skip.focus()
+  main.inert = true
+  animation = intro.animate([{transform:'translateY(0)'},{transform:'translateY(-101%)'}],
+    {delay:850,duration:500,easing:'cubic-bezier(.76,0,.24,1)',fill:'forwards'})
+  animation.onfinish = finish
+  animation.oncancel = () => { if (animation.playState === 'idle') finish() }
+}
+function sync() {
+  finish()
+  again.hidden = motion.matches || !intro.animate
+}
+sync()
+again.onclick = play
+skip.onclick = finish
+motion.addEventListener('change',sync)
+document.addEventListener('keydown', e => { if (e.key === 'Escape') finish() })
+if (!location.hash && !again.hidden) play()
+</script>
+</body>
+</html>

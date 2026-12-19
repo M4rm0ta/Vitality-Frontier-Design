@@ -1,0 +1,4 @@
+interface:
+  display_name: "视差滚动 · Parallax Scroll"
+  short_description: "为风景首屏、产品分层或插画场景实现随滚动错速移动的近景和远景。"
+  default_prompt: "用 $vf-parallax 给当前首页做分层视差，近景比背景移动得快，保留原有标题和链接，减弱动态时展示静态构图。"

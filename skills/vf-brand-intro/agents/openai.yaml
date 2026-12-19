@@ -1,0 +1,4 @@
+interface:
+  display_name: "开场动画 · Brand Intro"
+  short_description: "为品牌落地页设计可跳过的标志开场、短暂揭幕和首屏内容交接。"
+  default_prompt: "用 $vf-brand-intro 为品牌首页加一次短标志开场，支持跳过、直接访问内页锚点和减少动态。"

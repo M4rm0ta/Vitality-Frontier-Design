@@ -1,0 +1,4 @@
+interface:
+  display_name: "横向滚动 · Horizontal Scroll"
+  short_description: "为作品、商品或文章卡片构建横向滚动轨道，支持触屏滑动、按钮和吸附。"
+  default_prompt: "用 $vf-horizontal-scroll 把作品卡片做成横向吸附列表，支持触摸、方向键和按钮，保留页面纵向滚动。"

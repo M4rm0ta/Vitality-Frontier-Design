@@ -1,0 +1,4 @@
+interface:
+  display_name: "滚动渐显 · Scroll Reveal"
+  short_description: "为进入视口的图文段落或卡片组添加一次性淡入上移与短间隔错峰。"
+  default_prompt: "用 $vf-scroll-reveal 让作品列表进入视口时分组渐显，回滚不重复播放，键盘聚焦和减少动态时立即显示。"
