@@ -4,10 +4,117 @@
 
 [下载完整 ZIP](https://github.com/M4rm0ta/Vitality-Frontier-Design/archive/refs/heads/main.zip) · [浏览技能目录](skills) · [查看交互测试](tests/smoke.cjs)
 
-| [01　视差滚动 · Parallax Scroll](skills/vf-parallax/SKILL.md) | [08　遮罩展开 · Mask Reveal](skills/vf-mask-wipe/SKILL.md) |
-| :---: | :---: |
-| [![海岸日落随滚动分层移动，近处松林比远山移动得更快](gallery/parallax.gif)](skills/vf-parallax/SKILL.md) | [![夜色从山谷底部向上展开，夕阳变为弯月，再反向还原](gallery/mask-wipe.gif)](skills/vf-mask-wipe/SKILL.md) |
-| 近岸先掠过，远山缓缓退去。 | 山形不动，夜色从谷底升起。 |
+## 视频里的 9 种动效
+
+点击动图查看对应的 Skill。下载仓库后打开 `index.html`，即可亲手体验全部效果。
+
+<table>
+  <tr>
+    <td width="33%" align="center" valign="top">
+      <a href="skills/vf-parallax/SKILL.md">
+        <img src="gallery/parallax.gif" width="360" alt="滚动海岸日落，近处松林比远山移动得更快"><br>
+        <strong>视差滚动</strong>
+      </a>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <a href="skills/vf-sticky-nav/SKILL.md">
+        <img src="gallery/sticky-nav.gif" width="360" alt="切换版画章节，顶部导航保持可见并标出当前位置"><br>
+        <strong>吸顶导航</strong>
+      </a>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <a href="skills/vf-scroll-reveal/SKILL.md">
+        <img src="gallery/scroll-reveal.gif" width="360" alt="进入视口的彩色海报依次淡入上移"><br>
+        <strong>滚动渐显</strong>
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" align="center" valign="top">
+      <a href="skills/vf-hover-menu/SKILL.md">
+        <img src="gallery/hover-menu.gif" width="360" alt="指针停在系列上展开多栏菜单，移出后收起"><br>
+        <strong>悬停菜单</strong>
+      </a>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <a href="skills/vf-brand-intro/SKILL.md">
+        <img src="gallery/brand-intro.gif" width="360" alt="花形标志旋转展开，幕布上移露出首页"><br>
+        <strong>开场动画</strong>
+      </a>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <a href="skills/vf-marquee/SKILL.md">
+        <img src="gallery/marquee.gif" width="360" alt="一排品牌标志从右向左匀速循环"><br>
+        <strong>跑马灯</strong>
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" align="center" valign="top">
+      <a href="skills/vf-horizontal-scroll/SKILL.md">
+        <img src="gallery/horizontal-scroll.gif" width="360" alt="横向滑动浏览版画卡片，再回到首张"><br>
+        <strong>横向滚动</strong>
+      </a>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <a href="skills/vf-mask-wipe/SKILL.md">
+        <img src="gallery/mask-wipe.gif" width="360" alt="夜色从山谷底部向上展开，夕阳变为弯月，再反向还原"><br>
+        <strong>遮罩展开</strong>
+      </a>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <a href="skills/vf-scrollytelling/SKILL.md">
+        <img src="gallery/scrollytelling.gif" width="360" alt="沿弯曲的茶山小径依次阅读采青、制茶和入盏"><br>
+        <strong>滚动叙事</strong>
+      </a>
+    </td>
+  </tr>
+</table>
+
+## 6 种精选扩展
+
+<table>
+  <tr>
+    <td width="33%" align="center" valign="top">
+      <a href="skills/vf-flip-sort/SKILL.md">
+        <img src="gallery/flip-sort.gif" width="360" alt="按时长排序，曲目从原位置滑到新的位置"><br>
+        <strong>列表重排</strong>
+      </a>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <a href="skills/vf-compare-slider/SKILL.md">
+        <img src="gallery/compare-slider.gif" width="360" alt="左右拖动分界线，对照同一片山谷的昼夜色彩"><br>
+        <strong>双图对比</strong>
+      </a>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <a href="skills/vf-magnetic-button/SKILL.md">
+        <img src="gallery/magnetic-button.gif" width="360" alt="按钮跟随指针微移，离开后回弹，点击切换颜色"><br>
+        <strong>磁吸按钮</strong>
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" align="center" valign="top">
+      <a href="skills/vf-svg-draw/SKILL.md">
+        <img src="gallery/svg-draw.gif" width="360" alt="沿 SVG 路径依次勾出山峰、太阳和地平线"><br>
+        <strong>路径描边</strong>
+      </a>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <a href="skills/vf-card-stack/SKILL.md">
+        <img src="gallery/card-stack.gif" width="360" alt="三张材料卡片逐次叠放，顶部保留前一张的边缘"><br>
+        <strong>卡片堆叠</strong>
+      </a>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <a href="skills/vf-shared-element/SKILL.md">
+        <img src="gallery/shared-element.gif" width="360" alt="同一张唱片封面从缩略图放大到详情，再返回原位"><br>
+        <strong>共享转场</strong>
+      </a>
+    </td>
+  </tr>
+</table>
 
 <details>
 <summary>查看完整动效手册界面</summary>
@@ -27,7 +134,7 @@
 
 仅预览无需安装。技能示例可以迁移到现有项目，注意按组件范围应用样式，并在组件卸载时回收事件监听、观察器和动画。
 
-## 原片里的 9 种动效
+## 原片时间与适用场景
 
 根据 Leo边减边设计的[《网站设计师必懂的9种动效》](https://www.douyin.com/video/7711359316334234899)逐段核对。时间为主要演示画面的约略区间。示例重新设计了画面、文字和代码，未收录原视频、音轨或原站素材。交互参数为本库的实现选择。
 
@@ -43,7 +150,7 @@
 | 08 | 00:40–00:42 | [遮罩展开](skills/vf-mask-wipe/SKILL.md) · `$vf-mask-wipe` | 下一张全幅图从下向上揭开 |
 | 09 | 00:45–00:47 | [滚动叙事](skills/vf-scrollytelling/SKILL.md) · `$vf-scrollytelling` | 沿连续插画路径分章阅读 |
 
-## 6 种精选扩展
+## 扩展动效与设计参考
 
 | 顺序 | 技能与说明 | 适合的需求 | 设计与技术参考 |
 | --- | --- | --- | --- |
