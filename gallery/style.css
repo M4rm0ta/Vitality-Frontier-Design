@@ -8,22 +8,21 @@ svg{flex-shrink:0}
 header{height:var(--header);padding:0 3.1vw;display:flex;align-items:center;border-bottom:1px solid var(--line);background:white}
 .brand{font:bold 27px Arial;letter-spacing:-1.45px;display:flex;align-items:center;gap:8px}
 .caption{border-left:1px solid #d4d4d1;padding-left:21px;margin-left:24px;font-size:15px;letter-spacing:.06em;font-weight:600}
-.github{margin-left:auto;font:600 14px Arial}
+.github{margin-left:24px;font:600 14px Arial}
 .layout{display:grid;grid-template-columns:var(--nav) minmax(0,1fr)}
 aside{border-right:1px solid var(--line);background:white;min-height:calc(100svh - var(--header))}
 nav{position:sticky;top:0;max-height:100svh;padding:22px 16px 32px;overflow:auto;scrollbar-width:thin}
-.group{font-size:12px;letter-spacing:.08em;color:var(--muted);margin:6px 13px 10px;display:flex;align-items:center;gap:7px}
-.group:not(:first-child){border-top:1px solid var(--line);padding-top:21px;margin-top:17px}
-.group span{font:11px monospace;padding:2px 5px;background:#f0f0ed;border-radius:4px}
+.directory{font-size:12px;letter-spacing:.08em;color:var(--muted);margin:6px 13px 10px;display:flex;align-items:center;gap:7px}
+.directory span{font:11px monospace;padding:2px 5px;background:#f0f0ed;border-radius:4px}
 nav a{display:flex;padding:0 14px;gap:13px;height:clamp(36px,4.6vh,46px);border-radius:7px;font-weight:500;color:#454744}
 nav a small{margin-left:auto;font:12px "Courier New",monospace;color:#828580}
 nav a:hover{background:#f6f6f3}
 nav a[aria-current]{color:var(--accent);background:#feede6;font-weight:700}
 nav a[aria-current] small{color:inherit}
 aside select{display:none}
-main{width:100%;max-width:1400px;margin:auto;padding:clamp(22px,3.6vh,46px) clamp(25px,4vw,72px) 42px;align-self:start;margin-top:0}
-.titlebar,.name,.arrows,.tools,.hint,.call,.snippet,.source{display:flex;align-items:center}
-.titlebar,.call,.source{justify-content:space-between;gap:12px}
+.layout main{width:100%;max-width:1400px;margin:auto;padding:clamp(22px,3.6vh,46px) clamp(25px,4vw,72px) 42px;align-self:start;margin-top:0}
+.titlebar,.name,.arrows,.tools,.hint,.call,.snippet,.feedback{display:flex;align-items:center}
+.titlebar,.call,.feedback{justify-content:space-between;gap:12px}
 .titlebar{margin-bottom:22px}
 .name{align-items:baseline;gap:16px;flex-wrap:wrap}
 h1{font-size:clamp(26px,2.45vw,42px);letter-spacing:-.045em;line-height:1.3}
@@ -39,24 +38,24 @@ iframe{display:block;border:0;width:100%;height:clamp(370px,min(45vw,56svh),710p
 .tools button,.tools a{font-weight:500;min-height:34px;flex-shrink:0}
 #brief{font-size:15px;color:#525550;line-height:1.9;margin:22px 0 26px}
 h2{font-size:17px;letter-spacing:-.03em}
-.call a,.source{font-size:13px;color:var(--muted)}
+.call a,.feedback{font-size:13px;color:var(--muted)}
 .call a:hover{color:var(--accent)}
 .snippet{margin:12px 0 16px;gap:17px;justify-content:space-between;border:1px solid var(--line);background:#f1f2ee;border-radius:10px;padding:14px 16px 14px 20px}
 .snippet button{flex-shrink:0;font-size:13px;padding:0 12px}
 code{font:14px/1.85 Consolas,monospace;overflow-wrap:anywhere}
-.source{font-size:12px;flex-wrap:wrap}
+.feedback{font-size:12px;flex-wrap:wrap}
 @media(max-width:1050px){:root{--nav:207px}nav{padding-inline:10px}nav a{gap:9px;padding:0 11px}.tools{padding-inline:14px;gap:14px}}
 @media(max-width:780px){
   :root{--header:60px}
   header{padding:0 5vw}
   .brand{font-size:23px;gap:4px}.brand svg{width:30px}
   .caption{font-size:13px;letter-spacing:0;margin-left:12px;padding-left:12px}
-  .github{font-size:0;gap:2px}
+  .github{font-size:0;gap:2px;margin-left:12px}
   .layout{display:block}
   aside{padding:16px 5vw 0;background:none;border:none;min-height:0}
   nav{display:none}
   aside select{display:block;width:100%;padding:8px 12px;height:43px;background:white;border:1px solid #d7d8d3;border-radius:8px;font-size:16px}
-  main{padding:18px 5vw 32px}
+  .layout main{padding:18px 5vw 32px}
   .titlebar{margin-bottom:14px}
   .name{display:grid;gap:4px}
   #english{font-size:13px}
@@ -72,3 +71,25 @@ code{font:14px/1.85 Consolas,monospace;overflow-wrap:anywhere}
 @media(max-height:500px) and (orientation:landscape){iframe{height:76svh}}
 .reduced{display:none}
 @media(prefers-reduced-motion:reduce){.reduced{display:block;color:var(--accent);margin-top:15px;font-size:13px}}
+
+[hidden]{display:none!important}
+#home,#playback{margin-left:auto;min-height:40px;font-size:14px;font-weight:500}
+#playback::before{content:"";width:4px;height:12px;border-inline:3px solid}
+#playback.paused::before{border:6px solid transparent;border-left:10px solid;width:0;height:0}
+#overview{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(18px,2vw,32px) clamp(14px,1.6vw,28px);max-width:1800px;margin:auto;padding:2.2vw 3.1vw 3vw}
+.tile{display:grid;gap:9px;border-radius:10px}
+.tile img,.tile canvas{display:block;width:100%;aspect-ratio:8/5;border-radius:10px;box-shadow:0 0 0 1px #19191b0d}
+.tile canvas,#overview.paused img{display:none}
+#overview.paused canvas{display:block}
+.label{display:flex;align-items:center;font-size:15px;font-weight:600;gap:9px;padding:0 2px}
+.label small{font:13px Consolas,monospace;color:var(--muted)}
+.label::after{content:'↗';margin-left:auto;font:18px Arial}
+@media(max-width:1099px){#overview{grid-template-columns:repeat(3,minmax(0,1fr));padding-block:24px}}
+@media(max-width:640px){
+  #overview{grid-template-columns:repeat(2,minmax(0,1fr));padding-inline:5vw}
+  .caption{display:none}
+  .label{font-size:14px;gap:5px;padding:0}
+  .label small{font-size:11px}
+  .tile{gap:6px}
+}
+@media(max-width:369px){.label::after{display:none}}
