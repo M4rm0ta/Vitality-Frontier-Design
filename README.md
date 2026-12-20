@@ -1,10 +1,20 @@
 # Vitality Frontier Design
 
-**15 个独立网页动效 Skill**，每个都包含中文接入指南、调用示例和一份可直接运行的 HTML。预览使用原生 HTML、CSS、JavaScript 和 SVG，不需要安装网页框架或访问外部素材。
+**15 个网页动效 Skill**，每个都附中文接入指南和独立 HTML 示例。下载后用浏览器打开就能体验。
 
 [下载完整 ZIP](https://github.com/M4rm0ta/Vitality-Frontier-Design/archive/refs/heads/main.zip) · [浏览技能目录](skills) · [查看交互测试](tests/smoke.cjs)
 
+| [01　视差滚动 · Parallax Scroll](skills/vf-parallax/SKILL.md) | [08　遮罩展开 · Mask Reveal](skills/vf-mask-wipe/SKILL.md) |
+| :---: | :---: |
+| [![海岸日落随滚动分层移动，近处松林比远山移动得更快](gallery/parallax.gif)](skills/vf-parallax/SKILL.md) | [![夜色从山谷底部向上展开，夕阳变为弯月，再反向还原](gallery/mask-wipe.gif)](skills/vf-mask-wipe/SKILL.md) |
+| 近岸先掠过，远山缓缓退去。 | 山形不动，夜色从谷底升起。 |
+
+<details>
+<summary>查看完整动效手册界面</summary>
+
 ![Vitality 网页动效手册，默认展示分层海岸日落视差](gallery/preview.jpg)
+
+</details>
 
 ## 先看效果，再选技能
 
