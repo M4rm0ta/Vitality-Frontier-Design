@@ -133,9 +133,17 @@ async function run(browser) {
   const ids = await tiles.evaluateAll(els=>els.map(a=>a.hash.slice(1)))
   assert.equal(new Set(ids).size,15)
   const readme = fs.readFileSync(path.resolve(__dirname,'../README.md'),'utf8')
-  const linkedGifs = [...readme.matchAll(/<a href="skills\/(vf-[a-z-]+)\/SKILL\.md">\s*<img src="gallery\/([a-z-]+)\.gif"/g)]
-  assert.deepEqual(linkedGifs.map(m=>m[1]),ids)
-  for (const [,skill,gif] of linkedGifs) assert.equal(skill,'vf-'+gif)
+  const live = 'https://m4rm0ta.github.io/Vitality-Frontier-Design/'
+  assert.ok(readme.includes(']('+live+')'))
+  const cells = [...readme.matchAll(/<td [^>]+>([\s\S]*?)<\/td>/g)]
+  assert.equal(cells.length,ids.length)
+  for (const [i,id] of ids.entries()) {
+    const cell = cells[i][1]
+    const summary = await tiles.nth(i).locator('.summary').innerText()
+    assert.ok(summary.length > 5 && cell.includes(summary), id+' description')
+    assert.ok(cell.includes('href="'+live+'#'+id+'"><img src="gallery/'+id.slice(3)+'.gif"'),id+' live demo')
+    assert.ok(cell.includes('href="skills/'+id+'/SKILL.md"'),id+' Skill link')
+  }
   assert.equal(await p.locator('optgroup').count(),0)
   await p.waitForFunction(()=>[...document.querySelectorAll('.tile img')].every(img=>img.naturalWidth>0))
   await p.click('#playback')

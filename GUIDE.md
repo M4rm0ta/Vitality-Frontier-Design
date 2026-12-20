@@ -1,10 +1,10 @@
 # Vitality Frontier Design 使用指南
 
-[返回动效画廊](README.md) · [下载完整 ZIP](https://github.com/M4rm0ta/Vitality-Frontier-Design/archive/refs/heads/main.zip) · [交互测试](tests/smoke.cjs)
+[在线体验](https://m4rm0ta.github.io/Vitality-Frontier-Design/) · [仓库首页](README.md) · [下载完整 ZIP](https://github.com/M4rm0ta/Vitality-Frontier-Design/archive/refs/heads/main.zip) · [交互测试](tests/smoke.cjs)
 
 ## 浏览与安装
 
-1. 解压仓库，用浏览器打开根目录的 [index.html](index.html)。点击动图进入交互示例，选择「全部动效」回到总览。单独打开任一技能的 `assets/demo.html` 也可以体验，无需安装依赖。
+1. 打开[在线画廊](https://m4rm0ta.github.io/Vitality-Frontier-Design/)，点击任一动图进入交互示例。通过「全部动效」回到总览，或复制当前网址分享某一项，例如[双图对比](https://m4rm0ta.github.io/Vitality-Frontier-Design/#vf-compare-slider)。离线使用时，解压仓库后打开根目录的 [index.html](index.html) 或单项的 `assets/demo.html`。
 2. 将选中的 `skills/vf-…` 整个文件夹复制到目标项目的 `.agents/skills/`，或放到 `~/.agents/skills/` 供多个项目使用。保留每个文件夹里的 `SKILL.md`、`agents/` 和 `assets/`。详见 [Codex 技能目录说明](https://developers.openai.com/codex/skills/)。
 3. 点击演示页的「复制」，将调用语句粘贴到目标项目的 Codex 对话中。以遮罩展开为例，可以这样写。
 
