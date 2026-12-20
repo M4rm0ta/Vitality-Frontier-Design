@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>滚动叙事 · Scrollytelling</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:#1a1b1c;background:#f6f4ed}
+body,h1,h2,p,figure{margin:0}
+button,a,input{font:inherit;color:inherit;touch-action:manipulation}
+button{cursor:pointer;border:0;background:transparent;padding:0}
+a{text-underline-offset:.24em}
+:focus-visible{outline:3px solid #0c83fb;outline-offset:4px}
+small,.mono{font:600 11px/1.5 "Courier New",monospace;letter-spacing:.12em;text-transform:uppercase}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+body{background:#fcf6e7;color:#152d22}
+header{text-align:center;padding:10vh 0 3vh}
+h1{font:italic normal clamp(47px,10vw,120px)/1 Georgia;letter-spacing:-.055em}
+main{position:relative;padding:2vh 6vw 16vh;isolation:isolate}
+svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+section{display:flex;align-items:center;min-height:72svh;padding:5vh 0}
+section:nth-of-type(even){justify-content:flex-end}
+article{width:clamp(240px,45%,490px);padding:clamp(20px,4vw,52px);background:#fffdf5;border:5px solid var(--color);position:relative;box-shadow:7px 7px 0 var(--color);border-radius:4px}
+h2{font-size:clamp(26px,4.4vw,54px);letter-spacing:-.05em;margin:10px 0}
+p{line-height:1.85;font-size:clamp(15px,2vw,19px)}
+@media screen and (prefers-reduced-motion:no-preference){
+  .live .line{stroke-dashoffset:var(--left,0)}
+  .live article::after{content:'';position:absolute;inset:0;background:var(--color);transform-origin:right;transform:scaleX(var(--cover,0));pointer-events:none}
+}
+</style>
+</head>
+<body>
+<header><small>FROM SEED TO CUP &nbsp; ↓</small><h1>Tea trails</h1></header>
+<main>
+<svg aria-hidden="true" viewBox="0 0 800 1350" preserveAspectRatio="none" fill="none">
+  <g stroke="#d7e5bc"><path id="trail" pathLength="1" d="M460 0 C900 220 655 360 335 455 S30 820 411 900 S800 1260 343 1350"  stroke-width="92"/></g>
+  <use href="#trail" class="line" stroke-dasharray="1 1" style="stroke:#7ec865"/>
+</svg>
+<section><article style="--color:#ff7358"><small>01 / spring</small><h2>采青</h2><p>晨雾散去，沿山径向上。指尖摘下嫩芽，松松地放入竹篓。</p></article></section>
+<section><article style="--color:#f4c733"><small>02 / hands</small><h2>制茶</h2><p>鲜叶在竹匾上摊开，水汽慢慢散去。翻炒、揉捻，茶香一点点浮现。</p></article></section>
+<section><article style="--color:#5596fa"><small>03 / water</small><h2>入盏</h2><p>注入热水，看叶片舒展。一路走过的春山，停在这一杯里。</p></article></section>
+</main>
+<script>
+const motion = matchMedia('(prefers-reduced-motion: reduce)')
+function trackScroll(render) {
+  let pending = false
+  function schedule() {
+    if (pending) return
+    pending = true
+    requestAnimationFrame(() => {
+      pending = false
+      render()
+    })
+  }
+  window.addEventListener('scroll', schedule, { passive: true })
+  window.addEventListener('resize', schedule)
+  motion.addEventListener('change', schedule)
+  render()
+}
+const story = document.querySelector('main')
+const chapters = [...story.querySelectorAll('article')]
+const clamp = x => Math.max(0,Math.min(1,x))
+function update() {
+  const box = story.getBoundingClientRect()
+  const progress = clamp((innerHeight*.72-box.top)/Math.max(1,box.height-innerHeight*.28))
+  const covers = chapters.map(card => clamp((card.getBoundingClientRect().top/innerHeight-.55)/.3))
+  story.style.setProperty('--left', 1-progress)
+  chapters.forEach((card,i) => card.style.setProperty('--cover',covers[i]))
+  story.classList.toggle('live',!motion.matches)
+}
+trackScroll(update)
+new ResizeObserver(update).observe(story)
+</script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>列表重排 · FLIP Reorder</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:#1a1b1c;background:#f6f4ed}
+body,h1,h2,p,figure{margin:0}
+button,a,input{font:inherit;color:inherit;touch-action:manipulation}
+button{cursor:pointer;border:0;background:transparent;padding:0}
+a{text-underline-offset:.24em}
+:focus-visible{outline:3px solid #0c83fb;outline-offset:4px}
+small,.mono{font:600 11px/1.5 "Courier New",monospace;letter-spacing:.12em;text-transform:uppercase}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+body{background:#e9e6da;padding:7vh 6vw}
+header,li{display:flex;align-items:center;gap:4vw;justify-content:space-between}
+h1{font:normal clamp(28px,7vw,77px) Georgia;letter-spacing:-.06em}
+button{border-radius:50px;background:#1a1918;color:#fff;padding:13px 20px;font-size:14px}
+ol{padding:0;margin:5vh 0 0}
+li{padding:2vh 0;border-top:1px solid #27231d55;font-size:clamp(20px,3vw,40px);letter-spacing:-.03em}
+svg{width:min(12vw,12vh);border-radius:3px}
+strong{font-weight:normal;flex:1}
+</style>
+</head>
+<body>
+<header><h1>On rotation</h1><button>按时长排序 ↓</button></header>
+<ol aria-label="播放列表">
+<li data-time="124"><svg aria-hidden="true" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#e7a8da"/><g transform="translate(100,100)" fill="none" stroke="#930731" stroke-width="2"><circle r="76" cx="0" cy="0"/><circle r="72.75" cx="1.8" cy="-1.45"/><circle r="69.5" cx="3.6" cy="-2.9"/><circle r="66.25" cx="5.4" cy="-4.35"/><circle r="63" cx="7.2" cy="-5.8"/><circle r="59.75" cx="9" cy="-7.25"/><circle r="56.5" cx="10.8" cy="-8.7"/><circle r="53.25" cx="12.6" cy="-10.15"/><circle r="50" cx="14.4" cy="-11.6"/><circle r="46.75" cx="16.2" cy="-13.049999999999999"/><circle r="43.5" cx="18" cy="-14.5"/><circle r="40.25" cx="19.8" cy="-15.95"/><circle r="37" cx="21.6" cy="-17.4"/><circle r="33.75" cx="23.400000000000002" cy="-18.849999999999998"/><circle r="30.5" cx="25.2" cy="-20.3"/></g><circle cx="100" cy="100" r="12" fill="#ffdd6d"/></svg><strong>Shoreline</strong><small>02:04</small></li>
+<li data-time="312"><svg aria-hidden="true" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f3d246"/><g transform="translate(100,100)" fill="none" stroke="#20211f" stroke-width="2"><ellipse rx="83" ry="24" transform="rotate(0)"/><ellipse rx="83" ry="24" transform="rotate(12)"/><ellipse rx="83" ry="24" transform="rotate(24)"/><ellipse rx="83" ry="24" transform="rotate(36)"/><ellipse rx="83" ry="24" transform="rotate(48)"/><ellipse rx="83" ry="24" transform="rotate(60)"/><ellipse rx="83" ry="24" transform="rotate(72)"/><ellipse rx="83" ry="24" transform="rotate(84)"/><ellipse rx="83" ry="24" transform="rotate(96)"/><ellipse rx="83" ry="24" transform="rotate(108)"/><ellipse rx="83" ry="24" transform="rotate(120)"/><ellipse rx="83" ry="24" transform="rotate(132)"/><ellipse rx="83" ry="24" transform="rotate(144)"/><ellipse rx="83" ry="24" transform="rotate(156)"/><ellipse rx="83" ry="24" transform="rotate(168)"/></g><circle cx="100" cy="100" r="12" fill="#fff1dc"/></svg><strong>Midday</strong><small>05:12</small></li>
+<li data-time="186"><svg aria-hidden="true" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#202a2a"/><g transform="translate(100,100)" fill="none" stroke="#a2e9b7" stroke-width="2"><rect x="-77" y="-77" width="154" height="154" rx="14" transform="rotate(0)"/><rect x="-74" y="-74" width="148" height="148" rx="14" transform="rotate(7)"/><rect x="-71" y="-71" width="142" height="142" rx="14" transform="rotate(14)"/><rect x="-68" y="-68" width="136" height="136" rx="14" transform="rotate(21)"/><rect x="-65" y="-65" width="130" height="130" rx="14" transform="rotate(28)"/><rect x="-62" y="-62" width="124" height="124" rx="14" transform="rotate(35)"/><rect x="-59" y="-59" width="118" height="118" rx="14" transform="rotate(42)"/><rect x="-56" y="-56" width="112" height="112" rx="14" transform="rotate(49)"/><rect x="-53" y="-53" width="106" height="106" rx="14" transform="rotate(56)"/><rect x="-50" y="-50" width="100" height="100" rx="14" transform="rotate(63)"/><rect x="-47" y="-47" width="94" height="94" rx="14" transform="rotate(70)"/><rect x="-44" y="-44" width="88" height="88" rx="14" transform="rotate(77)"/><rect x="-41" y="-41" width="82" height="82" rx="14" transform="rotate(84)"/><rect x="-38" y="-38" width="76" height="76" rx="14" transform="rotate(91)"/><rect x="-35" y="-35" width="70" height="70" rx="14" transform="rotate(98)"/></g><circle cx="100" cy="100" r="12" fill="#e19860"/></svg><strong>Echoes</strong><small>03:06</small></li>
+<li data-time="268"><svg aria-hidden="true" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#ff603d"/><g transform="translate(100,100)" fill="none" stroke="#3a172e" stroke-width="2"><circle r="76" cx="0" cy="0"/><circle r="72.75" cx="1.8" cy="-1.45"/><circle r="69.5" cx="3.6" cy="-2.9"/><circle r="66.25" cx="5.4" cy="-4.35"/><circle r="63" cx="7.2" cy="-5.8"/><circle r="59.75" cx="9" cy="-7.25"/><circle r="56.5" cx="10.8" cy="-8.7"/><circle r="53.25" cx="12.6" cy="-10.15"/><circle r="50" cx="14.4" cy="-11.6"/><circle r="46.75" cx="16.2" cy="-13.049999999999999"/><circle r="43.5" cx="18" cy="-14.5"/><circle r="40.25" cx="19.8" cy="-15.95"/><circle r="37" cx="21.6" cy="-17.4"/><circle r="33.75" cx="23.400000000000002" cy="-18.849999999999998"/><circle r="30.5" cx="25.2" cy="-20.3"/></g><circle cx="100" cy="100" r="12" fill="#ffde8d"/></svg><strong>Slow Drift</strong><small>04:28</small></li>
+</ol><p role="status" class="mono"></p>
+<script>
+const motion = matchMedia('(prefers-reduced-motion: reduce)')
+const list = document.querySelector('ol')
+const button = document.querySelector('button')
+const running = new Set()
+let descending = false
+function cancel() {
+  running.forEach(animation => animation.cancel())
+  running.clear()
+}
+motion.addEventListener('change',cancel)
+button.onclick = () => {
+  const rows = [...list.children]
+  const first = new Map(rows.map(row => [row,row.getBoundingClientRect()]))
+  cancel()
+  descending = !descending
+  rows.sort((a,b) => (a.dataset.time-b.dataset.time)*(descending ? -1 : 1))
+  list.replaceChildren(...rows)
+  button.textContent = '按时长排序 ' + (descending?'↑':'↓')
+  document.querySelector('[role=status]').textContent = descending?'从长到短':'从短到长'
+  if (motion.matches || !list.animate) return
+  const last = rows.map(row => row.getBoundingClientRect())
+  rows.forEach((row,i) => {
+    const x = first.get(row).left-last[i].left
+    const y = first.get(row).top-last[i].top
+    if (!x && !y) return
+    const animation = row.animate([
+      {transform:'translate('+x+'px,'+y+'px)'},{transform:'none'}
+    ],{duration:480,easing:'cubic-bezier(.22,1,.36,1)'})
+    running.add(animation)
+    animation.onfinish = () => running.delete(animation)
+  })
+}
+</script>
+</body>
+</html>

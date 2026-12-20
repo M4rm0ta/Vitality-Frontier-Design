@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>路径描边 · SVG Line Drawing</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:#1a1b1c;background:#f6f4ed}
+body,h1,h2,p,figure{margin:0}
+button,a,input{font:inherit;color:inherit;touch-action:manipulation}
+button{cursor:pointer;border:0;background:transparent;padding:0}
+a{text-underline-offset:.24em}
+:focus-visible{outline:3px solid #0c83fb;outline-offset:4px}
+small,.mono{font:600 11px/1.5 "Courier New",monospace;letter-spacing:.12em;text-transform:uppercase}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+body{min-height:100svh;display:grid;align-content:space-around;justify-items:center;background:#173ca5;color:#fff7d7;padding:6vh 0}
+svg{width:95vw;height:54vh}
+button{border:1px solid;padding:12px 25px;border-radius:30px}
+</style>
+</head>
+<body>
+<small>Pen plot &nbsp; / &nbsp; No. 013</small>
+<svg viewBox="0 0 720 300" fill="none" stroke="currentColor" stroke-width="6" role="img" aria-label="一笔连绵的山峰和一轮圆日">
+ <path pathLength="1" d="M20 220 Q110 208 172 172 T260 130 Q296 77 300 96 T230 187 Q144 249 232 207 Q312 170 386 69 C403 37 445 36 415 87 S314 179 310 203 Q304 230 372 163 C416 124 438 131 445 145 S471 169 494 148 Q527 110 552 141 C609 210 650 201 698 207"/>
+ <path pathLength="1" d="M568 72 A32 32 0 1 1 504 72 A32 32 0 1 1 568 72"/>
+ <path pathLength="1" d="M638 221 C486 208 347 245 144 237 S180 223 195 224"/>
+</svg>
+<button hidden>重新描绘 ↻</button>
+<script>
+const motion = matchMedia('(prefers-reduced-motion: reduce)')
+const lines = [...document.querySelectorAll('path')]
+const replay = document.querySelector('button')
+let playing = []
+function draw() {
+  playing.forEach(a => a.cancel())
+  replay.hidden = motion.matches || !lines[0].animate
+  if (replay.hidden) return
+  const lengths = lines.map(line => line.getTotalLength())
+  const total = lengths.reduce((a,b) => a+b,0)
+  let delay = 0
+  playing = lines.map((line,i) => {
+    const duration = 2100*lengths[i]/total
+    const animation = line.animate([
+      {strokeDasharray:'1 1',strokeDashoffset:1},
+      {strokeDasharray:'1 1',strokeDashoffset:0}
+    ],{duration,delay,fill:'backwards'})
+    delay += duration
+    return animation
+  })
+}
+replay.onclick = draw
+motion.addEventListener('change',draw)
+draw()
+</script>
+</body>
+</html>

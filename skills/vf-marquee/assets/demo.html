@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>跑马灯 · Seamless Marquee</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:#1a1b1c;background:#f6f4ed}
+body,h1,h2,p,figure{margin:0}
+button,a,input{font:inherit;color:inherit;touch-action:manipulation}
+button{cursor:pointer;border:0;background:transparent;padding:0}
+a{text-underline-offset:.24em}
+:focus-visible{outline:3px solid #0c83fb;outline-offset:4px}
+small,.mono{font:600 11px/1.5 "Courier New",monospace;letter-spacing:.12em;text-transform:uppercase}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+body{min-height:100svh;display:grid;align-content:space-around;gap:24px;background:#f9f6ee;text-align:center;padding:8vh 0}
+header p{font:italic clamp(39px,8vw,80px) Georgia;letter-spacing:-.05em;margin-top:.18em}
+.track,.logos{display:flex;align-items:center}
+.logos{min-width:100vw;justify-content:space-around;gap:6vw;flex-wrap:wrap;padding:20px 3vw}
+.logos span{font:bold clamp(26px,5.3vw,88px)/1 Arial;letter-spacing:-.07em;white-space:nowrap}
+.logos span:nth-child(even){font-family:Georgia;font-style:italic;font-weight:normal}
+.logos span:nth-child(3){color:#ef502d}
+.window{overflow:hidden}
+button{justify-self:center;border:1px solid #201d19;padding:12px 24px;border-radius:40px;font-size:14px}
+@media(prefers-reduced-motion:no-preference){
+  .ready .track{width:max-content;animation:run var(--duration,22s) linear infinite}
+  .ready .logos{flex-wrap:nowrap}
+  .paused .track{animation-play-state:paused}
+}
+@keyframes run{to{transform:translateX(-50%)}}
+</style>
+</head>
+<body>
+<header><small>Collaborations / 01</small><p>In good company.</p></header>
+<div class="window"><div class="track"><div class="logos">
+  <span>◓ Orbit</span><span>Grove</span><span>✽ bloom</span><span>Strata.</span><span>◩ Frame</span>
+</div></div></div>
+<button hidden>Ⅱ　暂停</button>
+<script>
+const motion = matchMedia('(prefers-reduced-motion: reduce)')
+const belt = document.querySelector('.track')
+const first = belt.firstElementChild
+const copy = first.cloneNode(true)
+const button = document.querySelector('button')
+copy.setAttribute('aria-hidden','true')
+copy.inert = true
+function sync() {
+  if (motion.matches) copy.remove()
+  else belt.append(copy)
+  document.body.classList.toggle('ready',!motion.matches)
+  button.hidden = motion.matches
+}
+button.onclick = () => {
+  const paused = document.body.classList.toggle('paused')
+  button.textContent = paused ? '▷　继续' : 'Ⅱ　暂停'
+}
+sync()
+motion.addEventListener('change',sync)
+new ResizeObserver(() => {
+  belt.style.setProperty('--duration',first.getBoundingClientRect().width/62+'s')
+}).observe(first)
+</script>
+</body>
+</html>

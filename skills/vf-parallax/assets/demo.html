@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>视差滚动 · Parallax Scroll</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:#1a1b1c;background:#f6f4ed}
+body,h1,h2,p,figure{margin:0}
+button,a,input{font:inherit;color:inherit;touch-action:manipulation}
+button{cursor:pointer;border:0;background:transparent;padding:0}
+a{text-underline-offset:.24em}
+:focus-visible{outline:3px solid #0c83fb;outline-offset:4px}
+small,.mono{font:600 11px/1.5 "Courier New",monospace;letter-spacing:.12em;text-transform:uppercase}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+body{background:#111a2e;color:#fff5df}
+.scene{position:relative;isolation:isolate;height:100svh;overflow:hidden;background:linear-gradient(#464383,#ff9868 65%,#191938)}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.title{position:absolute;top:29%;left:0;right:0;transform:translateY(-50%);text-align:center;text-shadow:0 2px 25px #6b295633}
+h1{font:normal clamp(48px,min(14vw,23vh),210px)/1 Georgia,serif;letter-spacing:-.065em;padding-right:.07em}
+.title small{letter-spacing:.34em;font-size:clamp(9px,1.5vw,14px)}
+footer{position:absolute;inset:auto 5% 6%;display:flex;align-items:center;justify-content:space-between}
+footer span{display:grid;place-items:center;border:1px solid #fffc;border-radius:50%;width:40px;height:40px;font-size:20px}
+article{min-height:92svh;position:relative;padding:17vh 10%;text-align:center;background:#111a2e}
+article h2{font:normal clamp(44px,9vw,100px) Georgia;letter-spacing:-.05em;margin:18px 0}
+article p{font-size:14px;color:#dedaf7;line-height:2}
+</style>
+</head>
+<body>
+<main>
+  <section class="scene">
+    <canvas aria-hidden="true" data-depth=".52"></canvas>
+    <div class="title" data-depth=".32"><small>Pacific Coast &nbsp; / &nbsp; 19:42</small><h1>Afterglow</h1></div>
+    <canvas aria-hidden="true" data-depth=".42"></canvas>
+    <canvas aria-hidden="true" data-depth=".24"></canvas>
+    <canvas aria-hidden="true" data-depth=".08"></canvas>
+    <footer><small>35° 40′ N &nbsp; 121° 17′ W</small><span aria-hidden="true">↓</span></footer>
+  </section>
+  <article><small>Field notes &nbsp; / &nbsp; 01</small><h2>Last light.</h2><p>太阳沉入海面，远山还留着一点光。<br>沿海岸线往回走，天色正慢慢变蓝。</p></article>
+</main>
+<script>
+const motion = matchMedia('(prefers-reduced-motion: reduce)')
+const scene = document.querySelector('.scene')
+const layers = scene.querySelectorAll('[data-depth]')
+function trackScroll(render) {
+  let pending = false
+  function schedule() {
+    if (pending) return
+    pending = true
+    requestAnimationFrame(() => {
+      pending = false
+      render()
+    })
+  }
+  window.addEventListener('scroll', schedule, { passive: true })
+  window.addEventListener('resize', schedule)
+  motion.addEventListener('change', schedule)
+  render()
+}
+trackScroll(() => {
+  const box = scene.getBoundingClientRect()
+  const travel = Math.min(box.height, Math.max(0, -box.top))
+  layers.forEach(layer => {
+    layer.style.translate = motion.matches ? '' : '0 ' + travel * layer.dataset.depth + 'px'
+  })
+})
+
+// Original coastal illustration. Paint on resize only.
+function paint() {
+  const w = scene.clientWidth, h = scene.clientHeight
+  const dpr = Math.min(2, devicePixelRatio)
+  const [sky, far, mid, front] = [...scene.querySelectorAll('canvas')].map(canvas => {
+    canvas.width = w * dpr
+    canvas.height = h * dpr
+    const ctx = canvas.getContext('2d')
+    ctx.scale(dpr, dpr)
+    return ctx
+  })
+  let seed = 987654
+  function random() {
+    seed = (seed * 16807) % 2147483647
+    return seed / 2147483647
+  }
+  function gradient(ctx, start, end, stops) {
+    const g = ctx.createLinearGradient(0,start,0,end)
+    stops.forEach(([at,color]) => g.addColorStop(at,color))
+    return g
+  }
+  function disc(ctx,x,y,r,color) {
+    ctx.fillStyle = color
+    ctx.beginPath()
+    ctx.arc(x,y,r,0,Math.PI*2)
+    ctx.fill()
+  }
+  sky.fillStyle = gradient(sky,0,h,[[0,'#484581'],[.22,'#a16da5'],[.41,'#f58c81'],[.56,'#ffaf70'],[.7,'#ffe6a4'],[1,'#ee885e']])
+  sky.fillRect(0,0,w,h)
+  for(let i=0;i<75;i++) disc(sky,random()*w,random()*h*.27,.25+random()*.75,'#fff9')
+  const sun = Math.min(w*.097,h*.103)
+  const glow = sky.createRadialGradient(w*.5,h*.57,sun,w*.5,h*.57,4*sun)
+  glow.addColorStop(0,'#ffd486')
+  glow.addColorStop(1,'#ff9a5200')
+  sky.fillStyle = glow
+  sky.fillRect(0,0,w,h)
+  disc(sky,w*.5,h*.57,sun,'#fff1be')
+  for(let i=0;i<65;i++){
+    sky.fillStyle = i%3 ? '#ffdeb12b' : '#c5607520'
+    sky.fillRect(random()*w,h*(.38+random()*.25),w*random()*.23,.3+random()*1.5)
+  }
+  for (const [x,y,k] of [[.685,.452,1],[.726,.423,.68],[.76,.476,.48],[.306,.47,.55]]) {
+    sky.save()
+    sky.translate(x*w,y*h)
+    sky.scale(k,k)
+    sky.rotate(-.26)
+    sky.fillStyle='#422949'
+    sky.fill(new Path2D('M-14 -5 Q-4 -5 0 0 Q5 -5 13 -4 Q6 -3 0 3 Q-5 -3 -14 -5'))
+    sky.restore()
+  }
+
+  function ridge(ctx,color,profile,rough,trees=false) {
+    const yAt = x => {
+      const t = x/w*(profile.length-1)
+      const n = Math.min(profile.length-2,Math.floor(t))
+      const base = profile[n]+(profile[n+1]-profile[n])*(t-n)
+      return h*base + rough*(Math.sin(x*.037)+.62*Math.sin(x*.11)+.34*Math.sin(x*.23)+.19*Math.sin(x*.41))
+    }
+    ctx.fillStyle = color
+    ctx.beginPath()
+    ctx.moveTo(0,h)
+    for(let x=0;x<=w;x++) ctx.lineTo(x,yAt(x)-random()*rough*.5)
+    ctx.lineTo(w,h)
+    ctx.fill()
+    if(trees) for(let x=0;x<w;x+=2+random()*5) {
+      const y=yAt(x)
+      const size=h*(.02+.21*random()**3)*Math.abs(2*x/w-1)**1.6
+      ctx.fillRect(x,y-size,1,size+5)
+      for(let j=1;j<=16;j++){
+        const breadth = size*j*(.004+random()*.009)
+        const b = y-size+size*j/16
+        ctx.beginPath()
+        ctx.moveTo(x,b-size*.25)
+        ctx.lineTo(x-breadth,b)
+        ctx.lineTo(x,b-size*.038)
+        ctx.lineTo(x+breadth,b+1)
+        ctx.fill()
+      }
+    }
+  }
+  ridge(far,'#db7572',[.45,.51,.54,.59,.63,.61,.56,.525,.55,.49],h*.008)
+  ridge(far,'#a05170',[.51,.54,.62,.61,.65,.66,.63,.57,.59,.48],h*.006)
+  far.fillStyle=gradient(far,.65*h,h,[[0,'#f49576'],[.45,'#ab6582'],[1,'#3d3864']])
+  far.fillRect(0,.65*h,w,.35*h)
+  for(let i=0;i<1100;i++){
+    const d=random()
+    const beam=i%3===0
+    const x=beam?w*.5+(random()-.5)*(sun*1.4+d*w*.24):random()*w
+    far.fillStyle=beam?'#ffdf92a0':'#ffd1a154'
+    far.fillRect(x,h*(.65+d*.35),random()*w*.036,.45+random()*1.3)
+  }
+  ridge(mid,'#693963',[.5,.63,.66,.71,.75,.84,.82,.74,.71,.63,.56],h*.007)
+  mid.clearRect(0,h*.708,w,h*.3)
+  ridge(mid,'#412d55',[.57,.665,.72,.77,.84,1.08,.82,.74,.67,.58],h*.01)
+  mid.clearRect(0,h*.775,w,h*.3)
+  ridge(front,'#262445',[.61,.7,.77,.825,.89,.93,.87,.81,.7,.66],h*.012,true)
+  ridge(front,'#111a2e',[.68,.76,.84,.9,.91,.96,.91,.87,.78,.73],h*.015,true)
+}
+new ResizeObserver(paint).observe(scene)
+</script>
+</body>
+</html>
